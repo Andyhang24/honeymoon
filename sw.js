@@ -1,5 +1,5 @@
-// Offline cache: network first, fall back to the saved copy. Version 20261210190748
-const C='honeymoon-20261210190748';
+// Offline cache: network first, fall back to the saved copy. Version 20261210193221
+const C='honeymoon-20261210193221';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon-180.png'])))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
